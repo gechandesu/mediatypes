@@ -100,7 +100,7 @@ pub fn parse_mime_types_stream(mut r io.Reader) !map[string]MediaType {
 	return result
 }
 
-// parse_mime_types_line parses the MIME-type definition string such as `application/json json`.
+// parse_mime_type_line parses the MIME-type definition string such as `application/json json`.
 pub fn parse_mime_type_line(line string) !MediaType {
 	return parse_line_internal(line)!
 }
