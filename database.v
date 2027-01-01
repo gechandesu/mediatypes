@@ -10,7 +10,7 @@ pub const default_media_type = MediaType{
 
 struct MediaTypeDatabase {
 mut:
-	mux   &sync.RwMutex
+	mtx   &sync.Mutex
 	types map[string]MediaType
 	exts  map[string]string
 }
@@ -23,9 +23,9 @@ pub:
 
 // add adds the new media type to the database.
 pub fn (mut m MediaTypeDatabase) add(typ MediaType, params MediaTypeAddParams) {
-	m.mux.lock()
+	m.mtx.lock()
 	defer {
-		m.mux.unlock()
+		m.mtx.unlock()
 	}
 	media_type_name := typ.name()
 	if !params.override {
@@ -41,9 +41,9 @@ pub fn (mut m MediaTypeDatabase) add(typ MediaType, params MediaTypeAddParams) {
 
 // add_map adds a map of media types to the database.
 pub fn (mut m MediaTypeDatabase) add_map(types map[string]MediaType, params MediaTypeAddParams) {
-	m.mux.lock()
+	m.mtx.lock()
 	defer {
-		m.mux.unlock()
+		m.mtx.unlock()
 	}
 	for name, typ in types {
 		if !params.override {
@@ -60,27 +60,27 @@ pub fn (mut m MediaTypeDatabase) add_map(types map[string]MediaType, params Medi
 
 // get returns the media type from database by name or none.
 pub fn (mut m MediaTypeDatabase) get(name string) ?MediaType {
-	m.mux.lock()
+	m.mtx.lock()
 	defer {
-		m.mux.unlock()
+		m.mtx.unlock()
 	}
 	return m.types[name] or { return none }
 }
 
 // has reports is the media type present in the database.
 pub fn (mut m MediaTypeDatabase) has(name string) bool {
-	m.mux.lock()
+	m.mtx.lock()
 	defer {
-		m.mux.unlock()
+		m.mtx.unlock()
 	}
 	return name in m.types
 }
 
 // delete deletes the media type from database by name.
 pub fn (mut m MediaTypeDatabase) delete(name string) {
-	m.mux.lock()
+	m.mtx.lock()
 	defer {
-		m.mux.unlock()
+		m.mtx.unlock()
 	}
 	if name !in m.types {
 		return
@@ -101,9 +101,9 @@ pub fn (mut m MediaTypeDatabase) lookup(ext string) MediaType {
 // lookup_opt returns the media type associated with the `ext` (starting with dot or not)
 // or none if no associated media type found.
 pub fn (mut m MediaTypeDatabase) lookup_opt(ext string) ?MediaType {
-	m.mux.lock()
+	m.mtx.lock()
 	defer {
-		m.mux.unlock()
+		m.mtx.unlock()
 	}
 	mut type_name := ''
 	if ext.starts_with('.') {
@@ -118,7 +118,7 @@ pub fn (mut m MediaTypeDatabase) lookup_opt(ext string) ?MediaType {
 // new creates empty media type database.
 pub fn new() &MediaTypeDatabase {
 	return &MediaTypeDatabase{
-		mux: sync.new_rwmutex()
+		mtx: sync.new_mutex()
 	}
 }
 
@@ -146,7 +146,7 @@ pub fn load(mut r io.Reader) &MediaTypeDatabase {
 // media type name.
 pub fn construct(types map[string]MediaType, exts map[string]string) &MediaTypeDatabase {
 	return &MediaTypeDatabase{
-		mux:   sync.new_rwmutex()
+		mtx:   sync.new_mutex()
 		types: types
 		exts:  exts
 	}
