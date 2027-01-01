@@ -11,20 +11,20 @@ const media_types_url = 'https://raw.githubusercontent.com/apache/httpd/refs/hea
 
 struct Preferences {
 mut:
-	help             bool     @[xdoc: 'print this help message and exit.']
-	output_file      string   @[xdoc: 'output file path, stdout by default.']
-	media_types      []string @[xdoc: 'file with extra media types in the /etc/mime.types format']
-	no_network       bool     @[xdoc: 'if set do not download mime.types file from network, -mime-types flag must be passed']
-	import_stmt      string = 'import mediatypes'   @[xdoc: 'mediatypes module import statement, defaults to `import mediatypes`']
-	module_name      string = 'main'   @[xdoc: 'the generated .v file module name, defaults to `main`']
-	types_const_name string = 'media_types_list'   @[xdoc: 'name for const that contains map[string]MediaType, defaults to `media_types_list`']
-	exts_const_name  string = 'media_types_exts'   @[xdoc: 'name for const that constains map[string]string with file extensions, defaults to `media_types_exts`']
-	db_const_name    string = 'media_types_database'   @[xdoc: 'name for const that contains the MediaTypeDatabase, defaults to `media_types_database`']
-	types_const_pub  bool     @[xdoc: 'make const with map[string]MediaType public']
-	exts_const_pub   bool     @[xdoc: 'make const with file extensions map[string]string public']
-	db_const_pub     bool     @[xdoc: 'make const with MediaTypeDatabase public']
-	no_db_const      bool     @[xdoc: 'do not write constant with MediaTypeDatabase to generated file']
-	file_header      string   @[xdoc: 'header comment for generated .v file, no header by default']
+	help             bool                            @[xdoc: 'print this help message and exit.']
+	output_file      string                          @[xdoc: 'output file path, stdout by default.']
+	media_types      []string                        @[xdoc: 'file with extra media types in the /etc/mime.types format']
+	no_network       bool                            @[xdoc: 'if set do not download mime.types file from network, -mime-types flag must be passed']
+	import_stmt      string = 'import mediatypes'    @[xdoc: 'mediatypes module import statement, defaults to `import mediatypes`']
+	module_name      string = 'main'                 @[xdoc: 'the generated .v file module name, defaults to `main`']
+	types_const_name string = 'media_types_list'     @[xdoc: 'name for const that contains map[string]MediaType, defaults to `media_types_list`']
+	exts_const_name  string = 'media_types_exts'     @[xdoc: 'name for const that constains map[string]string with file extensions, defaults to `media_types_exts`']
+	db_const_name    string = 'media_types_database' @[xdoc: 'name for const that contains the MediaTypeDatabase, defaults to `media_types_database`']
+	types_const_pub  bool   @[xdoc: 'make const with map[string]MediaType public']
+	exts_const_pub   bool   @[xdoc: 'make const with file extensions map[string]string public']
+	db_const_pub     bool   @[xdoc: 'make const with MediaTypeDatabase public']
+	no_db_const      bool   @[xdoc: 'do not write constant with MediaTypeDatabase to generated file']
+	file_header      string @[xdoc: 'header comment for generated .v file, no header by default']
 }
 
 fn main() {
